@@ -39,7 +39,7 @@ public class CustomSecurityConfig {
                 )
                 .authorizeHttpRequests(
                         request -> request.requestMatchers(
-                                HttpMethod.POST, "/register", "/login"
+                                HttpMethod.POST, "/register", "/refresh", "/login"
                         ).permitAll().anyRequest().authenticated()
                 )
                 .addFilterBefore(

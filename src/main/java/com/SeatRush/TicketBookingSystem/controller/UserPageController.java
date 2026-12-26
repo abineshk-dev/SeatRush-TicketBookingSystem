@@ -25,23 +25,22 @@ public class UserPageController {
     }
 
     @PostMapping("/register")
-    private ResponseEntity<SeatRushUser> register(@Valid @RequestBody SeatRushUser seatRushUser) {
+    public ResponseEntity<SeatRushUser> register(@Valid @RequestBody SeatRushUser seatRushUser) {
         return ResponseEntity.status(HttpStatus.CREATED).body(userPageService.registerUser(seatRushUser));
     }
 
     @GetMapping("/hello")
-    private ResponseEntity<String> checking() {
+    public ResponseEntity<String> checking() {
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(userPageService.checkFlow());
     }
 
     @PostMapping("/login")
-    private ResponseEntity<Map<String, String>> userLogin(@RequestBody SeatRushUser seatRushUser) {
-        System.out.println("LOGIN CONTROLLER REACHED");
+    public ResponseEntity<Map<String, String>> userLogin(@RequestBody SeatRushUser seatRushUser) {
         return ResponseEntity.status(HttpStatus.ACCEPTED).body(userPageService.getLogin(seatRushUser));
     }
 
     @PostMapping("/refresh")
-    private ResponseEntity<Map<String, String>> refresh(@RequestBody Map<String, String> request) {
+    public ResponseEntity<Map<String, String>> refresh(@RequestBody Map<String, String> request) {
         String token = request.get("refreshToken");
         return ResponseEntity.ok(refreshTokenService.refreshAccessToken(token));
     }

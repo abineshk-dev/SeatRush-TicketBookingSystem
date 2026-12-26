@@ -57,10 +57,6 @@ public class CustomJwtConfig extends OncePerRequestFilter {
 
         }
 
-        System.out.println("JWT FILTER EXECUTED");
-        System.out.println("REQUEST PATH: " + request.getServletPath());
-        System.out.println("AUTH HEADER: " + request.getHeader("Authorization"));
-
         filterChain.doFilter(request, response);
 
     }
@@ -68,7 +64,6 @@ public class CustomJwtConfig extends OncePerRequestFilter {
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
         String path = request.getServletPath();
-
         return path.equals("/login") || path.equals("/register");
     }
 }
