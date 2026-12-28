@@ -3,6 +3,7 @@ package com.SeatRush.TicketBookingSystem.service;
 
 import com.SeatRush.TicketBookingSystem.Event.BookingConfirmedEvent;
 import com.SeatRush.TicketBookingSystem.exceptionHandling.PaymentFailedException;
+import com.SeatRush.TicketBookingSystem.kafka.OutboxEventService;
 import com.SeatRush.TicketBookingSystem.model.*;
 import com.SeatRush.TicketBookingSystem.repo.BookingRepo;
 import com.SeatRush.TicketBookingSystem.repo.PaymentRepo;

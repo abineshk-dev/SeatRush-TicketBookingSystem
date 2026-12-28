@@ -1,5 +1,5 @@
 
-package com.SeatRush.TicketBookingSystem.service;
+package com.SeatRush.TicketBookingSystem.kafka;
 
 import com.SeatRush.TicketBookingSystem.Event.BookingConfirmedEvent;
 import com.SeatRush.TicketBookingSystem.model.OutboxEvent;

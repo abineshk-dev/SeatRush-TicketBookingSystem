@@ -1,7 +1,8 @@
 
-package com.SeatRush.TicketBookingSystem.service;
+package com.SeatRush.TicketBookingSystem.kafka;
 
 import com.SeatRush.TicketBookingSystem.Event.BookingConfirmedEvent;
+import com.SeatRush.TicketBookingSystem.service.NotificationService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Service;
@@ -10,9 +11,14 @@ import org.springframework.stereotype.Service;
 public class BookingConfirmedEventConsumer {
 
     private final ObjectMapper objectMapper;
+    private final NotificationService notificationService;
 
-    public BookingConfirmedEventConsumer(ObjectMapper objectMapper) {
+    public BookingConfirmedEventConsumer(
+            ObjectMapper objectMapper,
+            NotificationService notificationService) {
+
         this.objectMapper = objectMapper;
+        this.notificationService = notificationService;
     }
 
     @KafkaListener(
@@ -28,17 +34,17 @@ public class BookingConfirmedEventConsumer {
                             BookingConfirmedEvent.class
                     );
 
-            System.out.println("Booking confirmed event received!");
-            System.out.println("Event ID: " + event.getEventId());
-            System.out.println("Booking ID: " + event.getBookingId());
-            System.out.println("Booking Reference: " + event.getBookingReference());
-            System.out.println("User ID: " + event.getUserId());
-            System.out.println("Show ID: " + event.getShowId());
-            System.out.println("Total Amount: " + event.getTotalAmount());
+            notificationService.createBookingConfirmation(event);
+
+            System.out.println(
+                    "Notification created for booking: "
+                            + event.getBookingReference()
+            );
 
         } catch (Exception e) {
             throw new IllegalStateException(
-                    "Failed to process booking event", e
+                    "Failed to process booking confirmation event",
+                    e
             );
         }
     }

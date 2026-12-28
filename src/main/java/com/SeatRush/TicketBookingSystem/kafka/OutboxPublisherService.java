@@ -1,4 +1,4 @@
-package com.SeatRush.TicketBookingSystem.service;
+package com.SeatRush.TicketBookingSystem.kafka;
 
 import com.SeatRush.TicketBookingSystem.model.OutboxEvent;
 import com.SeatRush.TicketBookingSystem.repo.OutBoxEventRepo;

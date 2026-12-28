@@ -57,6 +57,10 @@ public class CustomJwtConfig extends OncePerRequestFilter {
 
         }
 
+        System.out.println("Request URI: " + request.getRequestURI());
+        System.out.println("Authorization header present: " + (authHeader != null));
+        System.out.println("Bearer token present: " + (token != null));
+        System.out.println("Extracted username: " + userName);
         filterChain.doFilter(request, response);
 
     }

@@ -41,6 +41,8 @@ build/
 *.log
 logs/
 
+values.env
+
 ### Local configuration ###
 application-local.properties
 application-local.yml
